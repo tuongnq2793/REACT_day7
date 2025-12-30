@@ -1,24 +1,40 @@
-import logo from './logo.svg';
-import './App.css';
+import { Routes, Route, Navigate } from "react-router-dom";
+import { useState } from "react";
+import Login from "./components/Login";
+import Dashboard from "./components/Dashboard";
+import Users from "./components/Users";
+import UserDetail from "./components/UserDetail";
+import Products from "./components/Products";
 
 function App() {
+  const [isLogin, setIsLogin] = useState(
+    !!localStorage.getItem("admin")
+  );
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Routes>
+      <Route path="/" element={<Login setIsLogin={setIsLogin} />} />
+
+      <Route
+        path="/dashboard"
+        element={isLogin ? <Dashboard /> : <Navigate to="/" />}
+      />
+
+      <Route
+        path="/users"
+        element={isLogin ? <Users /> : <Navigate to="/" />}
+      />
+
+      <Route
+        path="/users/:id"
+        element={isLogin ? <UserDetail /> : <Navigate to="/" />}
+      />
+
+      <Route
+        path="/products"
+        element={isLogin ? <Products /> : <Navigate to="/" />}
+      />
+    </Routes>
   );
 }
 
